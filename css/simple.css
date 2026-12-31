@@ -1,0 +1,87 @@
+/* ============ Simple, calm theme (overrides style.css + ui2.css) ============ */
+:root{
+  --bg:#12141a; --ink:#e8eaf0; --mut:#98a0b3; --line:#2a2f3b;
+  --lime:#7aa7ff; --cy:#7aa7ff; --vi:#9d8cff; --pk:#f08aa5; --am:#e5b95c;
+  --glass:#1a1d26; --r:12px;
+  --d:system-ui,'Segoe UI',Roboto,sans-serif; --b:system-ui,'Segoe UI',Roboto,sans-serif; --m:ui-monospace,Consolas,monospace;
+}
+body{background:var(--bg)!important;background-image:none!important;letter-spacing:0;font-size:16px;line-height:1.6}
+#bg,.grain{display:none!important}
+h1,h2,h3,h4{letter-spacing:0;line-height:1.2;font-weight:700}
+::selection{background:#7aa7ff;color:#0b0d12}
+
+/* no gradient text */
+.grad,.sec>h2,.rsec>h2{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--ink)!important}
+.grad{color:var(--lime)!important}
+.sec>h2 small,.rsec>h2 small{-webkit-text-fill-color:var(--mut)}
+
+/* flat cards */
+.glass,.pcard2,.ai,.day,.goalpath{background:var(--glass)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:1px solid var(--line)!important;border-radius:var(--r)!important}
+.pcard2,.ai{border-top:3px solid var(--c)!important}
+.glass:hover{border-color:#3a4150!important}
+.pcard2:before{display:none}
+.pcard2:hover{transform:none!important;box-shadow:none!important;border-color:var(--c)!important}
+.ai.top{transform:none!important;box-shadow:none!important;outline:2px solid var(--c)}
+.demo{animation:none!important}
+.pill,.chip{background:var(--glass)!important;backdrop-filter:none!important}
+
+/* buttons */
+.btn{box-shadow:none!important;text-shadow:none!important;border-radius:8px!important;letter-spacing:0}
+.btn:hover{transform:none!important;filter:brightness(1.1)}
+.btn-xl{padding:14px 28px!important;font-size:16px!important}
+
+/* calm out the decorative bits */
+.orb{background:none!important;border:4px solid var(--line)!important;border-top-color:var(--lime)!important;animation:spin 1s linear infinite!important;box-shadow:none!important;width:70px!important;height:70px!important}
+.orb *{display:none}
+.logo-dot{background:var(--lime)!important;animation:none!important}
+.gps i{box-shadow:none!important}
+.goalbanner{background:var(--glass)!important;border:1px solid var(--line)!important;border-radius:var(--r)!important}
+.secnav{background:var(--bg)!important}
+.secnav a{background:var(--glass)!important;backdrop-filter:none!important}
+.secnav a.on{color:#0b0d12!important}
+.nav{backdrop-filter:none!important}
+.qemo,.rev{animation:none!important}
+.qcard.in-r,.qcard.in-l{animation:none!important}
+.opt.on,.opts.tracks .opt.on{box-shadow:none!important}
+.hero h1{font-size:clamp(34px,5vw,56px)!important;font-weight:700!important;line-height:1.15!important}
+.pcard2,.ai{filter:saturate(.7)}
+
+/* ===== Phones & tablets ===== */
+html{-webkit-text-size-adjust:100%}
+img,svg,video,canvas,iframe{max-width:100%}
+.btn,.opt,.secnav a,button{touch-action:manipulation}
+@media(max-width:900px){
+  .lineup,.pathcards,.stack,.steps{grid-template-columns:1fr!important}
+  .days{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+}
+@media(max-width:640px){
+  body{font-size:15px}
+  .nav{padding:14px 16px!important}
+  .nav .btn{padding:9px 14px!important;font-size:14px!important}
+  .hero{padding:28px 16px 20px!important}
+  .hero h1{font-size:30px!important}
+  .lead,.sub{font-size:15px!important}
+  .cta-row{flex-direction:column;align-items:stretch;gap:10px}
+  .cta-row .btn,.btn-xl{width:100%;text-align:center;justify-content:center}
+  .demo{margin-top:32px!important}
+  .stats{grid-template-columns:repeat(2,1fr)!important;gap:10px}
+  .sec,.rsec{padding-left:16px!important;padding-right:16px!important}
+  .sec>h2,.rsec>h2{font-size:26px!important}
+  .pcard2,.ai,.goalpath,.day{padding:18px!important}
+  .qcard{padding:20px 16px!important}
+  .qemo{font-size:40px}
+  .opts{grid-template-columns:1fr!important}
+  .opt{padding:14px!important}
+  .numin .big-in{width:120px}
+  .gp-top{gap:14px}
+  .rbar{flex-wrap:wrap}
+  .rbar-actions{width:100%;display:flex;gap:8px;flex-wrap:wrap}
+  .mentor{left:8px!important;right:8px!important;width:auto!important;bottom:8px!important}
+  pre,.prompt{white-space:pre-wrap;word-break:break-word}
+  table{display:block;overflow-x:auto}
+}
+@media(max-width:380px){.stats{grid-template-columns:1fr!important}.hero h1{font-size:26px!important}}
+html,body{max-width:100%;overflow-x:hidden}
+.hero,.demo,.sec,.rsec,.nav,#landing>*,#result>*{max-width:100%}
+.pill{white-space:normal;text-align:center;border-radius:14px}
+.cta-row,.hero>*{min-width:0}

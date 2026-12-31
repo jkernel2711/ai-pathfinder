@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<title>AI Pathfinder — your personal AI roadmap</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f7cf7'/%3E%3Cpath d='M7 24 14 10l5 9 6-11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="Answer a few questions and get a personalised roadmap to learn and use AI, built for economics, accounting, finance and business students.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ui2.css">
+<link rel="stylesheet" href="css/simple.css">
+</head>
+<body>
+
+<!-- ============ LANDING ============ -->
+<div id="landing">
+  <header class="nav">
+    <div class="logo"><span class="logo-dot"></span>Pathfinder<b>AI</b></div>
+    <nav>
+      <a href="#paths">Paths</a>
+      <a href="#understand">Understand AI</a>
+      <a href="#lab">Prompt Lab</a>
+      <button class="btn btn-sm" id="navStart">Build my roadmap</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="pill">🎓 Built for non-tech students · Economics · Accounting · Finance · Business</div>
+    <h1>Learn AI <span class="grad">without</span><br>learning to code.</h1>
+    <p class="lead">Answer <span id="qn">15</span> quick questions. Get a personal roadmap, weekly tasks, videos and the right AI to start with for <span id="rot" class="rot">Economics</span>. Then download it.</p>
+    <div class="cta-row">
+      <button class="btn btn-xl" id="heroStart"><span>Build my roadmap</span><i>→</i></button>
+      <span class="hint">2 minutes · free · stays on your device</span>
+    </div>
+
+    <div class="demo glass">
+      <div class="demo-bar"><i></i><i></i><i></i><span>AI mentor</span></div>
+      <div class="demo-body" id="demo"></div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><b id="stPh" data-n="12">0</b><span>learning phases</span></div>
+    <div><b id="stMi" data-n="45">0</b><span>hands-on missions</span></div>
+    <div><b id="stRe" data-n="60">0</b><span>curated resources</span></div>
+    <div><b data-n="0">0</b><span>coding needed to start</span></div>
+  </section>
+
+  <section class="sec" id="paths">
+    <h2>Pick your path</h2>
+    <p class="sec-lead">Not everyone needs the same depth. Choose how far you want to go. You can switch any time.</p>
+    <div class="pathcards" id="pathCards"></div>
+  </section>
+
+  <section class="sec" id="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step glass"><em>01</em><h3>Tell us about you</h3><p>Your subject, year, what you already know, time you have and what you want AI to do.</p></div>
+      <div class="step glass"><em>02</em><h3>Get your roadmap</h3><p>A timeline with phases, weekly missions, copy-paste prompts, tools and a skills chart.</p></div>
+      <div class="step glass"><em>03</em><h3>Do it &amp; download it</h3><p>Tick off missions, earn XP, then download as PDF, Markdown or a calendar file.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="understand">
+    <h2>First, understand AI <small>in 3 minutes</small></h2>
+    <p class="sec-lead">You do not need the maths. You do need the mental model. Here is what is actually going on.</p>
+
+    <h3 class="sub">1 · How a chatbot writes an answer</h3>
+    <div class="flow" id="how5"></div>
+
+    <h3 class="sub">2 · Try it: next-word prediction</h3>
+    <div class="nextdemo glass" id="nextdemo"></div>
+
+    <h3 class="sub">3 · The tech stack behind AI <small>tap a layer</small></h3>
+    <div class="stack" id="stack"></div>
+
+    <h3 class="sub">4 · Which AI for which job?</h3>
+    <div class="jobs" id="jobs"></div>
+
+    <h3 class="sub">5 · Jargon, decoded</h3>
+    <div class="gloss" id="gloss"></div>
+
+    <h3 class="sub">6 · Myths we will bust</h3>
+    <div class="myths" id="myths"></div>
+  </section>
+
+  <section class="sec" id="lab">
+    <h2>Prompt Lab <small>live scoring</small></h2>
+    <p class="sec-lead">The single biggest skill. Type any prompt and see how strong it is, then upgrade it.</p>
+    <div class="lab glass" id="labBox"></div>
+  </section>
+
+  <section class="sec final">
+    <h2>Ready to find your path?</h2>
+    <button class="btn btn-xl" id="finalStart"><span>Build my roadmap</span><i>→</i></button>
+  </section>
+  <footer>AI Pathfinder · Everything runs in your browser. Always verify what AI tells you.</footer>
+</div>
+
+<!-- ============ QUIZ ============ -->
+<div id="quiz" class="overlay hidden">
+  <div class="quiz-top">
+    <button class="icon-btn" id="qBack" aria-label="Back">←</button>
+    <div class="bar"><i id="qBar"></i></div>
+    <span id="qCount">1 / 12</span>
+    <button class="icon-btn" id="qClose" aria-label="Close">✕</button>
+  </div>
+  <div class="quiz-stage" id="qStage"></div>
+</div>
+
+<!-- ============ GENERATING ============ -->
+<div id="gen" class="overlay hidden">
+  <div class="gen-core">
+    <div class="orb"></div>
+    <h2 id="genTitle">Reading your answers…</h2>
+    <div class="gen-lines" id="genLines"></div>
+  </div>
+</div>
+
+<!-- ============ RESULT ============ -->
+<div id="result" class="hidden">
+  <div class="rbar">
+    <div class="logo"><span class="logo-dot"></span>Pathfinder<b>AI</b></div>
+    <div class="xp"><span id="xpLevel">Rookie</span><div class="bar"><i id="xpBar"></i></div><b id="xpNum">0 XP</b></div>
+    <div class="rbar-actions">
+      <button class="btn btn-sm" id="dlTop">⬇ Download</button>
+      <button class="btn btn-sm ghost" id="retake">↺ Retake</button>
+    </div>
+  </div>
+  <div class="rwrap" id="rwrap"></div>
+</div>
+
+<!-- Mentor chat -->
+<button id="mentorBtn" class="mentor-btn hidden" title="AI mentor">💬</button>
+<div id="mentor" class="mentor glass hidden">
+  <div class="mentor-head"><b>AI Mentor</b><span id="mentorState"></span><button class="icon-btn" id="mentorClose">✕</button></div>
+  <div class="mentor-log" id="mentorLog"></div>
+  <form id="mentorForm"><input id="mentorIn" placeholder="Ask anything about your roadmap…" autocomplete="off"><button class="btn btn-sm">Send</button></form>
+</div>
+
+<div id="toast" class="toast"></div>
+<div id="printArea"></div>
+
+<script src="js/data.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/resources.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/export.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
